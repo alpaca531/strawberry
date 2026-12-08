@@ -85,16 +85,23 @@
       border-radius: 180px 180px 16px 16px;
       overflow: hidden;
       background-color: #f3ebe6;
+      background-image: var(--hero-img, none);
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
       border: 6px solid #fff;
       box-shadow: 0 8px 24px rgba(175, 145, 135, 0.16);
       position: relative;
+      isolation: isolate;
     }
 
     .hero-photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
+      border-radius: inherit;
     }
 
     .hero-photo-placeholder {
@@ -181,7 +188,7 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
     }
 
-    .calendar-header {
+  .calendar-header {
       font-family: 'Gowun Batang', serif;
       font-size: 18px;
       font-weight: 700;
@@ -189,7 +196,7 @@
       color: var(--text-main);
     }
 
-    .calendar-grid {
+  .calendar-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       row-gap: 12px;
@@ -198,38 +205,39 @@
       justify-items: center;
     }
 
-    .cal-day-name {
+  .cal-day-name {
       font-size: 12px;
       color: var(--text-muted);
       padding-bottom: 6px;
     }
 
-    .cal-day-name.sun, .cal-cell.sun {
-      color: #d4756e;
-    }
+  .cal-day-name.sun,
+  .cal-cell.sun {
+    color: #d4756e;
+  }
 
-    .cal-cell {
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      color: var(--text-sub);
-    }
+  .cal-cell {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--text-sub);
+  }
 
-    .cal-cell.active {
-      background-color: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
-      box-shadow: 0 3px 8px rgba(216, 155, 148, 0.45);
-    }
+  .cal-cell.active {
+    background-color: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(216, 155, 148, 0.45);
+  }
 
-    .dday-text {
-      margin-top: 18px;
-      font-size: 13px;
-      color: var(--text-sub);
-    }
+  .dday-text {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
 
     .dday-text strong {
       color: var(--accent);
@@ -244,17 +252,20 @@
     }
 
     .gallery-item {
+      width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 12px;
       overflow: hidden;
       background-color: #f3ebe6;
       border: 1px solid var(--border-color);
+      position: relative;
     }
 
     .gallery-item img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
     }
 
@@ -400,17 +411,11 @@
       <h1 class="hero-title">우리 아기의 첫 번째 생일에<br>소중한 분들을 초대합니다</h1>
       <p class="hero-subtitle">사랑으로 자란 열두 달의 기록</p>
 
-      <div class="hero-photo-box">
-        <!-- 실제 아기 사진 경로로 src를 교체해 주세요 (예: src="baby-main.jpg") -->
-        <div class="hero-photo-placeholder">
-          <span>메인 아기 사진 영역</span>
-          <small style="margin-top:4px;">&lt;img src="사진파일.jpg"&gt; 로 교체</small>
-        </div>
-      </div>
+      <div class="hero-photo-box" style="--hero-img: url('img/strawberry.png');"></div>
 
       <div class="hero-date-summary">
-        <strong>2026년 00월 00일 토요일 낮 12시</strong><br>
-        OO호텔 2층 연회장
+        <strong>2027년 1월 16일 토요일 낮 12시</strong><br>
+        장소 어디가 좋을까
       </div>
     </section>
 
@@ -430,17 +435,17 @@
       </p>
 
       <div class="parents-info">
-        아빠 <strong>홍길동</strong> · 엄마 <strong>김영희</strong><span class="relation">의 아기</span> <strong>홍사랑</strong>
+        아빠 <strong>권혁진</strong> · 엄마 <strong>서우경</strong><span class="relation">의 아기</span> <strong>윤아</strong>
       </div>
     </section>
 
     <!-- 3. 날짜 및 캘린더 -->
     <section class="section section-soft">
       <div class="section-label">DATE</div>
-      <h2 class="section-title">2026년 12월 19일 토요일</h2>
-
+      <h2 class="section-title">2027년 1월 16일 토요일</h2>
+    
       <div class="calendar-card">
-        <div class="calendar-header">2026. 12</div>
+        <div class="calendar-header">2027. 01</div>
         <div class="calendar-grid">
           <div class="cal-day-name sun">일</div>
           <div class="cal-day-name">월</div>
@@ -449,44 +454,52 @@
           <div class="cal-day-name">목</div>
           <div class="cal-day-name">금</div>
           <div class="cal-day-name">토</div>
-
+    
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
           <div class="cal-cell"></div>
           <div class="cal-cell"></div>
           <div class="cal-cell">1</div>
           <div class="cal-cell">2</div>
-          <div class="cal-cell">3</div>
+    
+          <div class="cal-cell sun">3</div>
           <div class="cal-cell">4</div>
           <div class="cal-cell">5</div>
-
-          <div class="cal-cell sun">6</div>
+          <div class="cal-cell">6</div>
           <div class="cal-cell">7</div>
           <div class="cal-cell">8</div>
           <div class="cal-cell">9</div>
-          <div class="cal-cell">10</div>
+    
+          <div class="cal-cell sun">10</div>
           <div class="cal-cell">11</div>
           <div class="cal-cell">12</div>
-
-          <div class="cal-cell sun">13</div>
+          <div class="cal-cell">13</div>
           <div class="cal-cell">14</div>
           <div class="cal-cell">15</div>
-          <div class="cal-cell">16</div>
-          <div class="cal-cell">17</div>
+          <div class="cal-cell active">16</div>
+    
+          <div class="cal-cell sun">17</div>
           <div class="cal-cell">18</div>
-          <div class="cal-cell active">19</div>
-
-          <div class="cal-cell sun">20</div>
+          <div class="cal-cell">19</div>
+          <div class="cal-cell">20</div>
           <div class="cal-cell">21</div>
           <div class="cal-cell">22</div>
           <div class="cal-cell">23</div>
-          <div class="cal-cell">24</div>
+    
+          <div class="cal-cell sun">24</div>
           <div class="cal-cell">25</div>
           <div class="cal-cell">26</div>
-
-          <div class="cal-cell sun">27</div>
+          <div class="cal-cell">27</div>
           <div class="cal-cell">28</div>
           <div class="cal-cell">29</div>
           <div class="cal-cell">30</div>
-          <div class="cal-cell">31</div>
+    
+          <div class="cal-cell sun">31</div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
           <div class="cal-cell"></div>
           <div class="cal-cell"></div>
         </div>
@@ -494,15 +507,17 @@
       </div>
     </section>
 
-    <!-- 4. 갤러리 (우리 가족 소개 / 비디오 제거됨) -->
+    <!-- 4. 갤러리 (우리 가족 소개) -->
     <section class="section">
       <div class="section-label">GALLERY</div>
       <h2 class="section-title">소중한 순간들</h2>
       <div class="gallery-grid">
-        <div class="gallery-item"><div class="gallery-placeholder">사진 1</div></div>
-        <div class="gallery-item"><div class="gallery-placeholder">사진 2</div></div>
-        <div class="gallery-item"><div class="gallery-placeholder">사진 3</div></div>
-        <div class="gallery-item"><div class="gallery-placeholder">사진 4</div></div>
+        <div class="gallery-item"><img src="img/photo1.jpg" alt="아기 사진 1"></div>
+        <div class="gallery-item"><img src="img/photo2.jpg" alt="아기 사진 2"></div>
+        <div class="gallery-item"><img src="img/photo3.jpg" alt="아기 사진 3"></div>
+        <div class="gallery-item"><img src="img/photo4.jpg" alt="아기 사진 4"></div>
+        <div class="gallery-item"><img src="img/photo5.jpg" alt="아기 사진 5"></div>
+        <div class="gallery-item"><img src="img/photo6.jpg" alt="아기 사진 6"></div>
       </div>
     </section>
 
@@ -511,18 +526,12 @@
       <div class="section-label">LOCATION</div>
       <h2 class="section-title">오시는 길</h2>
 
-      <div class="location-name">OO호텔 2층 연회장</div>
-      <div class="location-address" id="venueAddress">서울특별시 강남구 테헤란로 123</div>
+      <div class="location-name">아직 못정함</div>
+      <div class="location-address" id="venueAddress">서울특별시 관악구 어딘가</div>
       <button type="button" class="copy-btn" onclick="copyAddress()">주소 복사하기</button>
 
       <div class="map-box">
         <span>지도 영역 (약도 이미지 또는 지도 API 삽입)</span>
-      </div>
-
-      <div class="map-links">
-        <a class="map-link-btn" href="https://map.naver.com" target="_blank" rel="noopener">네이버 지도</a>
-        <a class="map-link-btn" href="https://map.kakao.com" target="_blank" rel="noopener">카카오맵</a>
-        <a class="map-link-btn" href="https://tmap.co.kr" target="_blank" rel="noopener">티맵</a>
       </div>
 
       <div class="transport-list">
