@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --bg-outer: #f5f2ee;
@@ -265,6 +266,21 @@
       position: relative;
     }
 
+    .month-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 3px 8px;
+      background-color: rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      border-radius: 999px;
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+
     .gallery-item img {
       width: 100%;
       height: 100%;
@@ -321,12 +337,6 @@
       border-radius: 14px;
       background-color: #f1ece7;
       border: 1px solid var(--border-color);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 13px;
       margin-bottom: 14px;
       overflow: hidden;
     }
@@ -419,7 +429,7 @@
 
       <div class="hero-date-summary">
         <strong>2027년 1월 16일 토요일 낮 12시</strong><br>
-        장소 어디가 좋을까
+        경기 광명시 오리로619번길 28, 광명 아리랑
       </div>
     </section>
 
@@ -516,12 +526,38 @@
       <div class="section-label">GALLERY</div>
       <h2 class="section-title">소중한 순간들</h2>
       <div class="gallery-grid">
-        <div class="gallery-item"><img src="img/photo1.jpg" alt="아기 사진 1"></div>
-        <div class="gallery-item"><img src="img/photo2.jpg" alt="아기 사진 2"></div>
-        <div class="gallery-item"><img src="img/photo3.jpg" alt="아기 사진 3"></div>
-        <div class="gallery-item"><img src="img/photo4.jpg" alt="아기 사진 4"></div>
-        <div class="gallery-item"><img src="img/photo5.jpg" alt="아기 사진 5"></div>
-        <div class="gallery-item"><img src="img/photo6.jpg" alt="아기 사진 6"></div>
+        <div class="gallery-item">
+          <img src="img/photo1.jpg" alt="아기 사진">
+          <span class="month-badge">DAY 10</span>
+        </div>
+        <div class="gallery-item">
+          <img src="img/photo2.png" alt="아기 사진">
+          <span class="month-badge">DAY 50</span>
+        </div>
+        <div class="gallery-item">
+          <img src="img/photo3.jpg" alt="아기 사진">
+          <span class="month-badge">DAY 100</span>
+        </div>
+        <div class="gallery-item">
+          <img src="img/photo4.jpg" alt="아기 사진">
+          <span class="month-badge">DAY 156</span>
+        </div>
+        <div class="gallery-item">
+          <img src="img/photo5.jpg" alt="아기 사진">
+          <span class="month-badge">DAY 194</span>
+        </div>
+        <div class="gallery-item">
+          <img src="img/photo6.jpg" alt="아기 사진">
+          <span class="month-badge">DAY 274</span>
+        </div>
+        <div class="gallery-item">
+          <img src="img/photo7.jpg" alt="아기 사진">
+          <span class="month-badge">DAY 277</span>
+        </div>
+        <div class="gallery-item">
+          <img src="img/photo8.jpg" alt="아기 사진">
+          <span class="month-badge">DAY 315</span>
+        </div>
       </div>
     </section>
 
@@ -530,22 +566,27 @@
       <div class="section-label">LOCATION</div>
       <h2 class="section-title">오시는 길</h2>
 
-      <div class="location-name">아직 못정함</div>
-      <div class="location-address" id="venueAddress">서울특별시 관악구 어딘가</div>
+      <div class="location-name">광명 아리랑</div>
+      <div class="location-address" id="venueAddress">경기 광명시 오리로619번길 28</div>
       <button type="button" class="copy-btn" onclick="copyAddress()">주소 복사하기</button>
 
+      <!-- 지도 영역 -->
       <div class="map-box">
-        <span>지도 영역 (약도 이미지 또는 지도 API 삽입)</span>
+        <iframe
+          src="https://www.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84+%EA%B4%91%EB%AA%85%EC%8B%9C+%EC%98%A4%EB%A6%AC%EB%A1%9C619%EB%B2%88%EA%B8%B8+28+%EA%B4%91%EB%AA%85+%EC%95%84%EB%A6%AC%EB%9E%91&output=embed"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="광명 아리랑 위치 지도">
+        </iframe>
       </div>
-
       <div class="transport-list">
         <div class="transport-item">
-          <strong>지하철 이용 시</strong>
-          2호선 OO역 3번 출구 도보 5분
-        </div>
-        <div class="transport-item">
-          <strong>자가용 및 주차 안내</strong>
-          건물 내 지하주차장 2시간 무료 주차 가능 (주차권 등록)
+          <strong>주차 안내</strong>
+          매장 전용 주차장을 이용하실 수 있으며, 방문 차량이 많을 경우 현장 안내에 따라 주차해 주세요.<br>
         </div>
       </div>
     </section>
@@ -556,9 +597,9 @@
       <h2 class="section-title">안내사항</h2>
       <div class="notice-box">
         <ul class="notice-list">
-          <li>식사는 행사 시작 30분 전부터 이용하실 수 있습니다.</li>
-          <li>돌잡이 이벤트는 오후 1시경 진행될 예정입니다.</li>
-          <li>주차 공간이 혼잡할 수 있으니 가급적 대중교통 이용을 권장드립니다.</li>
+          <li><strong>준비물은 딱 하나!</strong> 우리 아기를 예뻐해 주시는 따뜻한 마음만 듬뿍 담아 가볍게 오세요.</li>
+          <li><strong>식사는 든든하게!</strong> 귀한 주말 발걸음해 주신 만큼 맛있는 식사 정성껏 준비해 두었습니다.</li>
+          <li><strong>추억은 함께!</strong> 아기와의 예쁜 순간을 사진으로 많이 남겨주시면 저희에게도 큰 선물이 됩니다.</li>
         </ul>
       </div>
     </section>
